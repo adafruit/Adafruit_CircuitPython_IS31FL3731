@@ -391,26 +391,26 @@ class IS31FL3731:
             raise ValueError("Rotation must be 0, 90, 180, or 270 degrees")
 
         if rotate == 0:
-            check_x = 0 <= x <= self.width
-            check_y = 0 <= y <= self.height
+            check_x = 0 <= x < self.width
+            check_y = 0 <= y < self.height
             if not (check_x and check_y):
                 return None
             pixel = self.pixel_addr(x, y)
         elif rotate == 90:
-            check_x = 0 <= y <= self.width
-            check_y = 0 <= x <= self.height
+            check_x = 0 <= y < self.width
+            check_y = 0 <= x < self.height
             if not (check_x and check_y):
                 return None
             pixel = self.pixel_addr(y, self.height - x - 1)
         elif rotate == 180:
-            check_x = 0 <= x <= self.width
-            check_y = 0 <= y <= self.height
+            check_x = 0 <= x < self.width
+            check_y = 0 <= y < self.height
             if not (check_x and check_y):
                 return None
             pixel = self.pixel_addr(self.width - x - 1, self.height - y - 1)
         elif rotate == 270:
-            check_x = 0 <= y <= self.width
-            check_y = 0 <= x <= self.height
+            check_x = 0 <= y < self.width
+            check_y = 0 <= x < self.height
             if not (check_x and check_y):
                 return None
             pixel = self.pixel_addr(self.width - y - 1, x)
